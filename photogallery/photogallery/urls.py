@@ -1,12 +1,12 @@
 from django.contrib import admin
 from django.urls import path
-from . import views
-from . import settings
 from django.contrib.auth import views as auth_views
+from gallery.views import gallery_list_view, media_view
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/login/', auth_views.LoginView.as_view(template_name='registration/login.html'), name='login'),
     path('accounts/logout/', auth_views.LogoutView.as_view(), name='logout'),
-    path('', views.index_view, name='index'),
+    path('media/<path:path>', media_view, name='media'),
+    path('', gallery_list_view, name='index'),
 ]

@@ -11,7 +11,6 @@ class LoginRequiredMiddleware:
             self.login_url,
             '/admin/',      # Django Admin (optional, falls Admins sich dort einloggen sollen)
             '/static/',     # CSS, JS, Bilder
-            '/media/',      # Hochgeladene Dateien
             # Hier kannst du weitere öffentliche URLs hinzufügen, z.B. '/registrierung/'
         ]
 

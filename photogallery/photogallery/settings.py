@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -20,17 +21,18 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-x@mw3@k2n0g(h_w+-(0gdox@g)ts4s76yhv1nt$)8r@w7a9+&q'
+# Lokal kommt der Wert aus local_settings.py (nicht in Git), auf dem Server aus der Umgebung
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', '')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG') == 'True'
 
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
 
 # Login URL for authentication
 LOGIN_URL = '/accounts/login/'
-LOGOUT_REDIRECT_URL = 'index'
-LOGOUT_REDIRECT_URL = 'accounts/login/'  # Redirect to login page after logout
+LOGIN_REDIRECT_URL = 'index'  # Redirect to gallery after login
+LOGOUT_REDIRECT_URL = 'login'  # Redirect to login page after logout
 
 # Application definition
 
@@ -125,7 +127,17 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+# Hochgeladene Fotos/Videos, ausgeliefert über gallery.views.media_view
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Lokale Einstellungen (SECRET_KEY, DEBUG), siehe README.md
+try:
+    from .local_settings import *
+except ModuleNotFoundError:
+    pass

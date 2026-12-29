@@ -104,7 +104,7 @@
                 <p>{{ gallery.description }}</p>
 
                 <div class="media-grid">
-                    {% for item in gallery.media_items.all %}
+                    {% for item in gallery.photos.all %}
                         <div class="media-item">
                             {% if item.file.url|lower|slice:"-4:" == ".mp4" or item.file.url|lower|slice:"-5:" == ".webm" %}
                                 <video controls width="250">

@@ -1,0 +1,920 @@
+/* Django Admin im Design der Fotogalerie (Farben und Leiste kommen aus theme.css) */
+
+:root {
+    --card-bg: var(--surface);
+    --card-border: transparent;
+    --field-bg: var(--fill);
+    --page-width: 1400px;
+
+    /* Variablen von Django */
+    --primary: var(--surface);
+    --secondary: var(--surface);
+    --accent: var(--text-primary);
+    --primary-fg: var(--text-primary);
+
+    --body-fg: var(--text-primary);
+    --body-bg: var(--bg-color);
+    --body-quiet-color: var(--text-secondary);
+    --body-loud-color: #ffffff;
+
+    --header-color: var(--text-primary);
+    --header-branding-color: var(--text-primary);
+    --header-bg: transparent;
+    --header-link-color: var(--text-primary);
+
+    --breadcrumbs-fg: var(--text-secondary);
+    --breadcrumbs-link-fg: var(--accent-color);
+    --breadcrumbs-bg: transparent;
+
+    --link-fg: var(--accent-color);
+    --link-hover-color: #6bb8ff;
+    --link-selected-fg: var(--accent-color);
+
+    --hairline-color: rgba(255, 255, 255, 0.08);
+    --border-color: rgba(255, 255, 255, 0.12);
+
+    --error-fg: #ff6961;
+    --message-success-bg: rgba(48, 209, 88, 0.15);
+    --message-warning-bg: rgba(255, 159, 10, 0.15);
+    --message-error-bg: rgba(255, 69, 58, 0.15);
+
+    --darkened-bg: rgba(255, 255, 255, 0.03);
+    --selected-bg: rgba(255, 255, 255, 0.08);
+    --selected-row: rgba(41, 151, 255, 0.16);
+
+    --button-fg: #ffffff;
+    --button-bg: var(--fill);
+    --button-hover-bg: var(--fill-hover);
+    --default-button-bg: var(--button-blue);
+    --default-button-hover-bg: var(--button-blue-hover);
+    --close-button-bg: var(--fill);
+    --close-button-hover-bg: var(--fill-hover);
+    --delete-button-bg: #d70015;
+    --delete-button-hover-bg: #b80012;
+
+    --object-tools-bg: var(--button-blue);
+    --object-tools-hover-bg: var(--button-blue-hover);
+
+    --font-family-primary: var(--font);
+}
+
+/* ---------- Grundlayout ---------- */
+
+body {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+#container {
+    height: auto;
+    min-height: 100%;
+}
+
+#header {
+    flex-direction: row;
+    padding: 0 var(--gutter);
+    overflow: visible;
+    background: rgba(22, 22, 23, 0.72);
+}
+
+#branding h1 {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.2;
+}
+
+.bar-brand b {
+    font-weight: 600;
+}
+
+#branding h1 span {
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+#user-tools {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+#user-tools,
+#logout-form button {
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-transform: none;
+}
+
+#user-tools a:link,
+#user-tools a:visited,
+#logout-form button,
+#logout-form button:hover,
+#logout-form button:active {
+    margin: 0;
+    padding: 8px 0;
+    color: var(--text-primary);
+    border: none;
+    opacity: 0.85;
+    transition: opacity 0.2s;
+}
+
+#user-tools a:hover,
+#logout-form button:hover {
+    text-decoration: none;
+    opacity: 1;
+}
+
+#user-tools .bar-user {
+    max-width: 14ch;
+    overflow: hidden;
+    color: var(--text-secondary);
+    text-overflow: ellipsis;
+}
+
+div.breadcrumbs {
+    padding: 22px var(--gutter) 0;
+    font-size: 0.875rem;
+}
+
+#main {
+    box-sizing: border-box;
+    padding: 14px var(--gutter) 64px;
+}
+
+#content {
+    padding: 10px 0 0 34px;
+}
+
+.main > #toggle-nav-sidebar ~ .content {
+    min-width: 0;
+}
+
+/* Übersicht und Popups haben keine Seitenleiste */
+.dashboard #content,
+.popup #content {
+    padding-left: 0;
+}
+
+.dashboard #content {
+    padding-top: 34px;
+}
+
+#content > h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    margin-bottom: 28px;
+}
+
+#content > h2 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin: -14px 0 24px;
+}
+
+.dashboard #content {
+    width: auto;
+}
+
+/* ---------- Karten ---------- */
+
+#content-main .module,
+#content-related,
+#changelist-filter,
+#nav-sidebar .module {
+    box-sizing: border-box;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-medium);
+    overflow: hidden;
+}
+
+#content-main .module .module,
+#content-main .inline-related .module,
+#content-main #changelist.module,
+#content-main #changelist .module {
+    background: none;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+}
+
+.module table {
+    width: 100%;
+}
+
+.module h2,
+.module caption,
+.inline-group h2,
+#content-related .module h2,
+#changelist-filter h2 {
+    padding: 16px 20px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--text-primary);
+    background: none;
+    border-bottom: 1px solid var(--hairline-color);
+}
+
+.dashboard #content-main .module th,
+.dashboard #content-main .module td {
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.dashboard #content-main .module tr:last-child th,
+.dashboard #content-main .module tr:last-child td {
+    border-bottom: none;
+}
+
+#content-related h3 {
+    font-weight: 500;
+}
+
+/* Ruhigere Listen: Namen weiß, nur Aktionen blau und ohne bunte Symbole */
+.module th[scope="row"] a:link,
+.module th[scope="row"] a:visited {
+    color: var(--text-primary);
+}
+
+.module th[scope="row"] a:hover {
+    color: var(--accent-color);
+}
+
+.module td a.addlink,
+.module td a.changelink,
+.module td a.viewlink {
+    padding-left: 0;
+    background: none;
+}
+
+/* ---------- Seitenleiste ---------- */
+
+#nav-sidebar {
+    flex-basis: 260px;
+    padding: 10px 14px 0 0;
+    border: none;
+    background: none;
+}
+
+.toggle-nav-sidebar {
+    height: 40px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: none;
+}
+
+#nav-sidebar.sticky {
+    top: var(--bar-height);
+    max-height: calc(100vh - var(--bar-height));
+}
+
+.sticky.toggle-nav-sidebar {
+    top: calc(var(--bar-height) + 10px);
+}
+
+#nav-filter {
+    margin: 0 0 14px;
+    padding: 9px 14px;
+    border-radius: 12px;
+    background: var(--field-bg);
+}
+
+#nav-sidebar .module {
+    margin-bottom: 16px;
+}
+
+#nav-sidebar .module caption {
+    padding: 12px 16px;
+    font-size: 0.8rem;
+}
+
+#nav-sidebar .module caption a:link,
+#nav-sidebar .module caption a:visited {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+#nav-sidebar .module th,
+#nav-sidebar .module td {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    font-weight: 500;
+}
+
+#nav-sidebar .module tr:last-child th,
+#nav-sidebar .module tr:last-child td {
+    border-bottom: none;
+}
+
+#nav-sidebar tr {
+    background: none;
+}
+
+#nav-sidebar .current-model {
+    background: var(--fill);
+}
+
+#nav-sidebar .current-model th a {
+    font-weight: 600;
+}
+
+/* ---------- Tabellen ---------- */
+
+td,
+th {
+    padding: 12px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+tr:nth-child(odd),
+tr:nth-child(even),
+.row-form-errors,
+tr:nth-child(even) .errorlist,
+tr:nth-child(odd) + .row-form-errors,
+tr:nth-child(odd) + .row-form-errors .errorlist {
+    background: none;
+}
+
+thead th,
+tfoot td {
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    border-top: none;
+    background: none;
+}
+
+#changelist .changelist-form-container {
+    box-sizing: border-box;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-medium);
+    overflow: hidden;
+}
+
+#changelist tbody tr:hover {
+    background: var(--darkened-bg);
+}
+
+#changelist tbody tr.selected,
+#changelist tbody tr:has(.action-select:checked) {
+    background: var(--selected-row);
+}
+
+#changelist tbody tr th a {
+    font-weight: 600;
+}
+
+#toolbar,
+#changelist .actions,
+#changelist .paginator {
+    margin: 0;
+    padding: 14px 20px;
+    border-top: none;
+    background: none;
+}
+
+#toolbar,
+#changelist .actions {
+    border-bottom: 1px solid var(--hairline-color);
+}
+
+#changelist .paginator {
+    box-sizing: border-box;
+    border-bottom: none;
+}
+
+.paginator a:link,
+.paginator a:visited {
+    border-radius: 8px;
+}
+
+#changelist-filter {
+    margin-left: 24px;
+}
+
+#changelist-filter h2 {
+    margin-bottom: 14px;
+}
+
+#changelist-filter h3,
+#changelist-filter details summary,
+#changelist-filter ul {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+#changelist-filter details > summary {
+    cursor: pointer;
+}
+
+#changelist-filter li {
+    padding: 3px 0;
+}
+
+#changelist-filter li.selected {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: none;
+}
+
+#changelist-filter li.selected a {
+    font-weight: 600;
+}
+
+/* ---------- Formulare ---------- */
+
+.form-row {
+    padding: 16px 20px;
+}
+
+.aligned .form-row:last-child {
+    border-bottom: none;
+}
+
+.help,
+p.help,
+form p.help,
+div.help,
+form div.help,
+div.help li {
+    font-size: 0.8rem;
+}
+
+label,
+.required label,
+label.required {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+input[type=text],
+input[type=password],
+input[type=email],
+input[type=url],
+input[type=number],
+input[type=tel],
+input[type=search],
+textarea,
+select,
+.vTextField,
+#toolbar #searchbar {
+    box-sizing: border-box;
+    height: auto;
+    padding: 9px 12px;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    background-color: var(--field-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+input[type=text]:focus,
+input[type=password]:focus,
+input[type=email]:focus,
+input[type=url]:focus,
+input[type=number]:focus,
+input[type=tel]:focus,
+input[type=search]:focus,
+textarea:focus,
+select:focus,
+.vTextField:focus,
+#nav-filter:focus,
+#toolbar #searchbar:focus,
+#changelist .actions select:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 4px var(--ring);
+}
+
+input[type=checkbox],
+input[type=radio] {
+    accent-color: var(--accent-color);
+}
+
+input[type=file] {
+    color: var(--text-secondary);
+}
+
+input[type=file]::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 16px;
+    font: inherit;
+    font-weight: 500;
+    color: var(--button-fg);
+    background: var(--button-bg);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+input[type=file]::file-selector-button:hover {
+    background: var(--button-hover-bg);
+}
+
+/* ---------- Buttons ---------- */
+
+.button,
+input[type=submit],
+input[type=button],
+.submit-row input,
+a.button,
+.submit-row a.deletelink,
+.submit-row a.closelink,
+.delete-confirmation form input[type="submit"],
+.delete-confirmation form .cancel-link,
+#toolbar form input[type="submit"],
+#changelist .actions .button {
+    box-sizing: border-box;
+    height: auto;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.3;
+    border: none;
+    border-radius: 980px;
+    box-shadow: none;
+}
+
+#toolbar form input[type="submit"],
+#changelist .actions .button {
+    padding: 9px 16px;
+    margin-left: 6px;
+    color: var(--button-fg);
+    background: var(--button-bg);
+}
+
+#toolbar form input[type="submit"]:hover,
+#changelist .actions .button:hover {
+    background: var(--button-hover-bg);
+}
+
+#changelist .actions select {
+    height: auto;
+    padding: 7px 10px;
+    background-color: var(--field-bg);
+    border-radius: 10px;
+}
+
+.submit-row input.default {
+    text-transform: none;
+}
+
+.button:focus-visible,
+input[type=submit]:focus-visible,
+input[type=button]:focus-visible,
+.submit-row a:focus-visible,
+.object-tools a:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--ring);
+}
+
+.submit-row {
+    padding: 16px 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-medium);
+}
+
+.object-tools {
+    margin-top: -64px;
+}
+
+/* Auf Seiten mit Untertitel (z. B. Galerie bearbeiten) */
+#content > h2 ~ #content-main .object-tools {
+    margin-top: -56px;
+}
+
+.object-tools li {
+    height: auto;
+}
+
+.object-tools a:link,
+.object-tools a:visited {
+    padding: 8px 18px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.object-tools a.historylink {
+    background-color: var(--button-bg);
+}
+
+.object-tools a.historylink:hover {
+    background-color: var(--button-hover-bg);
+}
+
+.object-tools a.viewsitelink,
+.object-tools a.addlink {
+    padding-right: 32px;
+    background-position: right 12px center;
+}
+
+/* ---------- Fotos in der Galerie (Inline-Tabelle) ---------- */
+
+.inline-group {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-medium);
+    overflow-x: auto;
+}
+
+.inline-group .tabular tr.has_original td {
+    padding-top: 40px;
+}
+
+.inline-group .tabular tr td.original {
+    padding: 0;
+}
+
+.inline-group .tabular td.original p {
+    height: auto;
+    margin: 0;
+    padding: 12px 20px 0;
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+.inline-group .tabular th:nth-child(2),
+.inline-group .tabular td:nth-child(2) {
+    padding-left: 20px;
+}
+
+.inline-group .tabular p.file-upload {
+    margin: 0;
+    padding: 0;
+    font-size: 0.85rem;
+    line-height: 2;
+}
+
+.inline-group div.add-row,
+.inline-group .tabular tr.add-row td {
+    padding: 14px 20px;
+    background: none;
+    border-bottom: none;
+}
+
+.inline-group .tabular tr.add-row td a {
+    font-size: 0.9rem;
+}
+
+/* ---------- Auswahllisten (Gruppen, Rechte) ---------- */
+
+.selector {
+    width: 100%;
+    max-width: 800px;
+}
+
+.flex-container > .related-widget-wrapper:has(.selector) {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.selector-available,
+.selector-chosen {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+}
+
+.selector select {
+    width: 100%;
+}
+
+.selector .selector-filter {
+    display: flex;
+    align-items: center;
+}
+
+.selector .selector-available input,
+.selector .selector-chosen input {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+}
+
+.selector-available h2,
+.selector-chosen h2 {
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    border: 1px solid var(--border-color);
+    border-radius: 10px 10px 0 0;
+}
+
+.selector-chosen h2 {
+    background: var(--default-button-bg);
+}
+
+.selector .selector-filter {
+    background: var(--darkened-bg);
+}
+
+.selector select {
+    border-radius: 0 0 10px 10px;
+}
+
+/* ---------- Kalender und Uhrzeit ---------- */
+
+.calendarbox,
+.clockbox {
+    background: var(--surface-raised);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.calendar table,
+.calendar td,
+.calendar th {
+    background: none;
+}
+
+.calendar caption,
+.calendarbox h2 {
+    padding: 10px;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    background: #2c2c2e;
+}
+
+.calendar td.nonday {
+    background: none;
+}
+
+/* Djangos Pfeile sind dunkel und wären sonst kaum zu sehen */
+.calendarbox .calendarnav-previous,
+.calendarbox .calendarnav-next {
+    top: 14px;
+    filter: invert(1);
+}
+
+.calendar td.selected a {
+    color: #ffffff;
+    background: var(--default-button-bg);
+}
+
+.calendar td a:hover,
+.timelist a:hover {
+    color: #ffffff;
+    background: var(--button-hover-bg);
+}
+
+.calendar-shortcuts,
+.calendar-cancel {
+    background: none;
+    border-color: var(--hairline-color);
+}
+
+.calendar-cancel:hover {
+    background: var(--button-hover-bg);
+}
+
+.calendar-cancel a {
+    color: var(--text-primary);
+}
+
+/* ---------- Meldungen ---------- */
+
+ul.messagelist {
+    padding: 10px 0 0 34px;
+}
+
+ul.messagelist li,
+ul.messagelist li.warning,
+ul.messagelist li.error {
+    padding: 14px 20px 14px 48px;
+    font-size: 0.95rem;
+    border-radius: 14px;
+    background-position: 20px center;
+}
+
+.errornote {
+    padding: 14px 20px;
+    font-weight: 500;
+    border-radius: 14px;
+    background: var(--message-error-bg);
+}
+
+ul.errorlist {
+    background: none;
+}
+
+.delete-confirmation #content > h2 {
+    margin: 24px 0 12px;
+}
+
+.delete-confirmation #content form {
+    margin-top: 24px;
+}
+
+/* ---------- Kleine Bildschirme ---------- */
+
+@media (max-width: 1024px) {
+    #user-tools,
+    #user-tools a {
+        line-height: 1.4;
+    }
+
+    #changelist-filter {
+        margin-left: 16px;
+    }
+}
+
+@media (max-width: 767px) {
+    #header {
+        gap: 12px;
+    }
+
+    #user-tools {
+        gap: 16px;
+    }
+
+    #user-tools .bar-user,
+    #user-tools .password-link {
+        display: none;
+    }
+
+    #content > h1 {
+        font-size: 2rem;
+    }
+
+    .selector-available,
+    .selector-chosen {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+
+    .aligned .form-row > div,
+    .aligned .flex-container > *,
+    .aligned .related-widget-wrapper {
+        box-sizing: border-box;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .aligned .form-row select:not(.filtered) {
+        width: auto;
+        max-width: calc(100% - 40px);
+    }
+
+    #toolbar #searchbar {
+        height: auto;
+        min-height: 40px;
+    }
+
+    #changelist .actions label {
+        flex: 0 1 auto;
+        max-width: calc(100% - 80px);
+    }
+
+    #changelist .actions select {
+        width: auto;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    #content,
+    ul.messagelist {
+        padding-left: 0;
+    }
+
+    #changelist {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    #changelist-filter {
+        flex: none;
+        width: auto;
+        order: 0;
+        margin: 0;
+    }
+
+    .object-tools,
+    #content > h2 ~ #content-main .object-tools {
+        float: none;
+        margin: 0 0 16px;
+        padding: 0;
+        overflow: hidden;
+    }
+
+    .object-tools li {
+        margin: 0 8px 0 0;
+    }
+}

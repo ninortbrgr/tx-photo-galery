@@ -1,0 +1,67 @@
+/* Gemeinsame Farben, Schrift und Navigationsleiste für Galerie, Login und Admin */
+
+:root {
+    color-scheme: dark;
+
+    --bg-color: #000000;
+    --surface: #161617;
+    --surface-raised: #1d1d1f;
+    --fill: rgba(118, 118, 128, 0.24);
+    --fill-hover: rgba(118, 118, 128, 0.36);
+    --line: rgba(255, 255, 255, 0.1);
+
+    --text-primary: #f5f5f7;
+    --text-secondary: #a1a1a6;
+
+    --accent-color: #2997ff;
+    --button-blue: #0071e3;
+    --button-blue-hover: #0077ed;
+    --ring: rgba(41, 151, 255, 0.45);
+
+    --radius-large: 28px;
+    --radius-medium: 18px;
+    --radius-small: 12px;
+
+    --bar-height: 52px;
+    --page-width: 1240px;
+    --gutter: max(22px, calc((100% - var(--page-width)) / 2));
+
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --ease: cubic-bezier(0.28, 0.11, 0.32, 1);
+}
+
+/* Durchscheinende Leiste, die beim Scrollen oben bleibt */
+.bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: var(--bar-height);
+    padding: 0 var(--gutter);
+    background: rgba(22, 22, 23, 0.72);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--line);
+}
+
+.bar-brand:link,
+.bar-brand:visited {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.bar-brand svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+}

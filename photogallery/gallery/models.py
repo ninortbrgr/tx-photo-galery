@@ -1,3 +1,5 @@
+import mimetypes
+
 from django.db import models
 from django.contrib.auth.models import Group
 
@@ -41,3 +43,7 @@ class MediaItem(models.Model):
 
     def __str__(self):
         return self.title if self.title else f"Bild {self.id}"
+
+    @property
+    def is_video(self):
+        return (mimetypes.guess_type(self.file.name)[0] or '').startswith('video/')

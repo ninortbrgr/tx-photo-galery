@@ -1,0 +1,9 @@
+{# Eine Foto- oder Videokachel. Erwartet: item, number, gallery. first_cover lädt das Bild sofort #}
+<a class="tile" href="{{ item.file.url }}" data-kind="{% if item.is_video %}video{% else %}image{% endif %}" data-title="{{ item.title }}" aria-label="{% if item.title %}{{ item.title }}{% else %}{{ gallery.title }}, Nr. {{ number }}{% endif %}">
+    {% if item.is_video %}
+    <video src="{{ item.file.url }}#t=0.1" preload="metadata" muted playsinline tabindex="-1"></video>
+    <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.6v14.8a1 1 0 0 0 1.5.86l12.3-7.4a1 1 0 0 0 0-1.72L8.5 3.74A1 1 0 0 0 7 4.6z"/></svg></span>
+    {% else %}
+    <img src="{{ item.file.url }}" alt="" {% if first_cover %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+    {% endif %}
+</a>

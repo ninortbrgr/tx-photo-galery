@@ -1,0 +1,34 @@
+{% extends "admin/base.html" %}
+{% load i18n static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} — Fotogalerie{% endblock %}
+
+{# Die Seite ist immer dunkel, deshalb kein Hell/Dunkel-Umschalter #}
+{% block dark-mode-vars %}{% endblock %}
+
+{# Gleiche Leiste wie in templates/base.html #}
+{% block header %}
+<header id="header" class="bar">
+    <div id="branding">
+        <h1 id="site-name"><a class="bar-brand" href="{% url 'admin:index' %}">{% include 'icon.html' %}<b>Fotogalerie <span>Admin</span></b></a></h1>
+    </div>
+    {% if has_permission %}
+    <div id="user-tools">
+        <span class="bar-user">{{ user.get_username }}</span>
+        {% if site_url %}<a href="{{ site_url }}">{% translate 'View site' %}</a>{% endif %}
+        {% if user.has_usable_password %}<a class="password-link" href="{% url 'admin:password_change' %}">{% translate 'Change password' %}</a>{% endif %}
+        <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+            {% csrf_token %}
+            <button type="submit">{% translate 'Log out' %}</button>
+        </form>
+    </div>
+    {% endif %}
+</header>
+{% endblock %}
+
+{# Als letzte Stylesheets laden, damit sie die Django-Styles überschreiben #}
+{% block responsive %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'gallery/theme.css' %}">
+<link rel="stylesheet" href="{% static 'gallery/admin.css' %}">
+{% endblock %}

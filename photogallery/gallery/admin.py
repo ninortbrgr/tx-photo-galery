@@ -2,6 +2,9 @@ from django.contrib import admin
 from .forms import GalleryAdminForm
 from .models import Gallery, MediaItem
 
+# Admin nutzt dieselbe Login-Seite wie die Galerie
+admin.site.login_template = 'registration/login.html'
+
 
 class MediaItemInline(admin.TabularInline):
     model = MediaItem
